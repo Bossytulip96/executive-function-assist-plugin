@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Function Assist setup guide</title>
+<style>
+:root{--bg:#fdfdfb;--fg:#1d1d1f;--rule:#d9d9de;--code:#eeeef2}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--fg:#ececf0;--rule:#3a3a42;--code:#2a2a31}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+main{max-width:46em;margin:0 auto;padding:1.5em 16px 3em;overflow-wrap:break-word}
+h1{font-size:1.7em;line-height:1.25}h2{font-size:1.3em;margin-top:1.8em}
+li{margin:0.35em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+code{background:var(--code);border-radius:4px;padding:0.1em 0.3em}
+pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;font-size:1.05em}pre code{padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Executive Function Assist for the Claude app: setup guide (Windows 11)</h1>
+<p>Executive Function Assist is for people with ADHD and executive dysfunction. You hand Claude the things you do not want to do, or that are hard to start, and Claude works with you in a way you can read and follow: one line answers, one question at a time, one step at a time, and nothing changed without your ok.</p>
+<p>It does this by giving Claude 48 working rules at the start of every session. It is on in every session.</p>
+<p>This guide has no commands to type. You double-click one file, answer one question, and then make a few clicks in the Claude app.</p>
+<p><strong>You need:</strong></p>
+<ul>
+<li>A Windows 11 computer.</li>
+<li>The Claude desktop app, installed and signed in.</li>
+<li>The Executive Function Assist zip file.</li>
+<li>About 10 minutes.</li>
+</ul>
+<hr>
+<h2>Part 1. Unzip the folder</h2>
+<ol>
+<li>Find the Executive Function Assist zip file (usually in your <strong>Downloads</strong> folder).</li>
+<li>Right-click the zip file and choose <strong>Properties</strong>.</li>
+<li>At the bottom of the small window, look for the word <strong>Unblock</strong>. If it is there, tick the box next to it.
+<ul>
+<li>Do this on the zip file, before you extract it. Windows marks files that came from the internet. Unblock takes the mark off, so the setup file can open.</li>
+<li>If there is no Unblock, go on to the next step.</li>
+</ul>
+</li>
+<li>Click <strong>OK</strong>.</li>
+<li>Right-click the zip file again and choose <strong>Extract All...</strong></li>
+<li>Leave the place as it is and click <strong>Extract</strong>. A folder opens with the files in it.</li>
+</ol>
+<p>Keep this folder. It holds the setup file and the two files for checking and removing.</p>
+<h2>Part 2. Run the setup file</h2>
+<ol>
+<li>In that folder, double-click the file named <strong>Executive Function Assist Setup for Claude</strong>.</li>
+<li>A black window opens.</li>
+</ol>
+<p><strong>If a box says "Smart App Control blocked a file that may be unsafe."</strong> with only the buttons <strong>Okay</strong> and <strong>Get apps from the Store</strong>: the zip file was not unblocked before it was extracted.</p>
+<ol>
+<li>Click <strong>Okay</strong>.</li>
+<li>Go back to Part 1 and do the Unblock step on the zip file: right-click the zip file, choose <strong>Properties</strong>, tick <strong>Unblock</strong>, click <strong>OK</strong>.</li>
+<li>Extract the zip file again (Part 1, steps 5 and 6).</li>
+<li>In the new folder, double-click <strong>Executive Function Assist Setup for Claude</strong> again.</li>
+</ol>
+<p><strong>On some computers you may see this instead:</strong></p>
+<ul>
+<li>A warning with a <strong>Run</strong> button: choose <strong>Run</strong>.</li>
+<li>A blue box that says "Windows protected your PC": click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+</ul>
+<p><strong>If the window says "Executive Function Assist needs Node.js":</strong> Node.js is a free program this plugin runs on.</p>
+<ol>
+<li>Open <strong>nodejs.org</strong> in your browser. Do not use the app store that comes with Windows.</li>
+<li>Click the button <strong>Get Node.js</strong>.</li>
+<li>Click <strong>Windows Installer (.msi)</strong> and wait for the download.</li>
+<li>Open the downloaded file. Click <strong>Next</strong> on every screen, then <strong>Install</strong>, then <strong>Finish</strong>.</li>
+<li>Double-click <strong>Executive Function Assist Setup for Claude</strong> again.</li>
+</ol>
+<h2>Part 3. Answer the question</h2>
+<p>The window says what it will change: it copies the program into a folder of its own, and it adds a few lines to Claude's own settings file. A copy of that file as it was is kept first. Nothing else changes.</p>
+<ol>
+<li><strong>Go ahead?</strong> Press <strong>Enter</strong>.</li>
+</ol>
+<p>The window then says <strong>Done. Executive Function Assist is set up</strong> and lists the steps that are left. The same steps are in Part 4. Press any key to close the window.</p>
+<h2>Part 4. Four steps in the Claude app</h2>
+<ol>
+<li>If the Claude app is open, close it fully: click the button with three lines at the very top left corner of the Claude window, click <strong>File</strong>, then click <strong>Exit</strong>. Then open the Claude app again.
+<ul>
+<li>Use Exit, not the X in the corner.</li>
+<li>If the Claude app was not open, just open it.</li>
+</ul>
+</li>
+<li>At the top left of the Claude window there are two small pictures side by side. Click the one that looks like <code>&lt;/&gt;</code>. That one is <strong>Code</strong>.</li>
+<li>Click <strong>+ New</strong> at the top of the list on the left to start a new session.</li>
+<li>Type this and send it:</li>
+</ol>
+<pre><code>What are your working rules?</code></pre>
+<p>If the answer talks about the Executive Function Assist rules, it is working.</p>
+<h2>Part 5. Turn it off and on</h2>
+<p>It is on in every new session. To turn it off for the session you are in, type this and send it:</p>
+<pre><code>stop executive function assist</code></pre>
+<p>To turn it back on in that session, type this and send it:</p>
+<pre><code>start executive function assist</code></pre>
+<ul>
+<li>Send the phrase as a message on its own. Upper or lower case does not matter.</li>
+<li>Turning it off lasts only for that session. The next new session starts with it on again.</li>
+</ul>
+<h2>Part 6. Check it any time</h2>
+<p>Double-click <strong>Executive Function Assist Check for Claude</strong> in the folder. It changes nothing. It says <strong>Everything is in place</strong>, or it names what is missing and the one thing to do about it.</p>
+<h2>Remove it</h2>
+<ol>
+<li>Double-click <strong>Executive Function Assist Remove for Claude</strong> in the folder.</li>
+<li>Type <code>yes</code> and press <strong>Enter</strong>. Small or capital letters both work.</li>
+<li>Close the Claude app fully: click the button with three lines at the very top left corner of the Claude window, click <strong>File</strong>, then click <strong>Exit</strong>.
+<ul>
+<li>Use Exit, not the X in the corner.</li>
+</ul>
+</li>
+<li>Open the Claude app again.</li>
+</ol>
+<p>Only the lines it added to Claude's settings file are taken out. A copy of that file is kept first. The program folder stays; the window tells you where it is, and you can delete it yourself.</p>
+<h2>If something does not work</h2>
+<ul>
+<li>The black window always ends with one plain sentence about what went wrong, and the name of a log file.</li>
+<li>Double-click <strong>Executive Function Assist Check for Claude</strong>. It names the one thing to do.</li>
+<li>If it still does not work, send the log file named in the window to whoever gave you the plugin.</li>
+</ul>
+</main>
+</body>
+</html>

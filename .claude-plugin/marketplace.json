@@ -1,0 +1,15 @@
+{
+  "name": "executive-function-assist",
+  "description": "for ADHD and executive dysfunction",
+  "owner": {
+    "name": "Executive Function Assist contributors"
+  },
+  "plugins": [
+    {
+      "name": "executive-function-assist",
+      "source": "./",
+      "description": "for ADHD and executive dysfunction",
+      "category": "productivity"
+    }
+  ]
+}

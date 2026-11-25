@@ -1,0 +1,15 @@
+{
+  "name": "executive-function-assist",
+  "version": "0.1.0",
+  "description": "for ADHD and executive dysfunction",
+  "author": {
+    "name": "Executive Function Assist contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "adhd",
+    "executive-function",
+    "accessibility",
+    "working-rules"
+  ]
+}
