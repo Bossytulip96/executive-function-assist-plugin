@@ -18,9 +18,14 @@ pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;f
 <body>
 <main>
 <h1>Executive Function Assist for the Claude app: setup guide (Windows 11)</h1>
-<p>Executive Function Assist is for people with ADHD and executive dysfunction. You hand Claude the things you do not want to do, or that are hard to start, and Claude works with you in a way you can read and follow: one line answers, one question at a time, one step at a time, and nothing changed without your ok.</p>
-<p>It does this by giving Claude 48 working rules at the start of every session. It is on in every session.</p>
-<p>This guide has no commands to type. You double-click one file, answer one question, and then make a few clicks in the Claude app.</p>
+<p>Executive Function Assist is for people with ADHD and executive dysfunction. You hand Claude the things you do not want to do, or that are hard to start, and Claude works with you in a way you can read and follow: one line answers, one question at a time, one step at a time, and nothing starts before you agree to the plan.</p>
+<p>It does three things:</p>
+<ul>
+<li>It gives Claude nine working rules at the start of every session.</li>
+<li>It keeps one list for each of your projects, so you can always ask "where were we".</li>
+<li>Once a week Claude tidies its own memory notes, in the background.</li>
+</ul>
+<p>This guide has no commands to type. You double-click one file, answer a few short questions, and then make a few clicks in the Claude app.</p>
 <p><strong>You need:</strong></p>
 <ul>
 <li>A Windows 11 computer.</li>
@@ -53,8 +58,8 @@ pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;f
 <ol>
 <li>Click <strong>Okay</strong>.</li>
 <li>Go back to Part 1 and do the Unblock step on the zip file: right-click the zip file, choose <strong>Properties</strong>, tick <strong>Unblock</strong>, click <strong>OK</strong>.</li>
-<li>Extract the zip file again (Part 1, steps 5 and 6).</li>
-<li>In the new folder, double-click <strong>Executive Function Assist Setup for Claude</strong> again.</li>
+<li>Extract the zip file again (Part 1, steps 5 and 6). When Windows asks, choose <strong>Replace the files in the destination</strong>.</li>
+<li>In that folder, double-click <strong>Executive Function Assist Setup for Claude</strong> again.</li>
 </ol>
 <p><strong>On some computers you may see this instead:</strong></p>
 <ul>
@@ -69,11 +74,20 @@ pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;f
 <li>Open the downloaded file. Click <strong>Next</strong> on every screen, then <strong>Install</strong>, then <strong>Finish</strong>.</li>
 <li>Double-click <strong>Executive Function Assist Setup for Claude</strong> again.</li>
 </ol>
-<h2>Part 3. Answer the question</h2>
-<p>The window says what it will change: it copies the program into a folder of its own, and it adds a few lines to Claude's own settings file. A copy of that file as it was is kept first. Nothing else changes.</p>
+<h2>Part 3. Answer the questions</h2>
+<p>The window says what it will change: it makes a folder of its own, and it adds a few lines to Claude's own settings file. Some of those lines let Claude write your lists in that one folder without asking you each time. A copy of the settings file as it was is kept first. Nothing else changes.</p>
 <ol>
 <li><strong>Go ahead?</strong> Press <strong>Enter</strong>.</li>
+<li><strong>What matters most to you right now?</strong> Type it in a few words and press <strong>Enter</strong>.</li>
+<li><strong>Which days do you work?</strong> Type them and press <strong>Enter</strong>.</li>
+<li><strong>From when to when do you work?</strong> Type it and press <strong>Enter</strong>.</li>
+<li><strong>Keep this on?</strong> This is the weekly tidy-up of Claude's memory notes. Press <strong>Enter</strong> for yes.</li>
 </ol>
+<ul>
+<li>You can skip steps 2, 3 and 4: just press <strong>Enter</strong>. Claude asks you later, once, when it matters.</li>
+<li>The last question is not asked when Continuum is on your computer and does this already, and when you run Setup again, <strong>Enter</strong> keeps your answer of last time.</li>
+<li>Your answers are kept on your computer, in a small file you can open and change.</li>
+</ul>
 <p>The window then says <strong>Done. Executive Function Assist is set up</strong> and lists the steps that are left. The same steps are in Part 4. Press any key to close the window.</p>
 <h2>Part 4. Four steps in the Claude app</h2>
 <ol>
@@ -81,6 +95,7 @@ pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;f
 <ul>
 <li>Use Exit, not the X in the corner.</li>
 <li>If the Claude app was not open, just open it.</li>
+<li>When it was not used for a while, the app can ask you to sign in again (<strong>Sign in again</strong> at the top of the window): do that first, because step 4 does not work before it.</li>
 </ul>
 </li>
 <li>At the top left of the Claude window there are two small pictures side by side. Click the one that looks like <code>&lt;/&gt;</code>. That one is <strong>Code</strong>.</li>
@@ -88,18 +103,52 @@ pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;f
 <li>Type this and send it:</li>
 </ol>
 <pre><code>What are your working rules?</code></pre>
-<p>If the answer talks about the Executive Function Assist rules, it is working.</p>
-<h2>Part 5. Turn it off and on</h2>
+<p>If the answer starts with "I follow the nine Executive Function Assist rules", it is working.</p>
+<h2>Part 5. Ask where you were</h2>
+<p>Claude keeps a list for each project by itself. You do not have to do anything for it.</p>
+<p>When you come back, or lose your place, type this and send it:</p>
+<pre><code>where were we</code></pre>
+<p>Claude answers with a short numbered list: where you stopped, then what is left.</p>
+<ul>
+<li>"What was I doing" and "I lost my place" work too.</li>
+<li>To ask about one project, name it: "where were we with the taxes".</li>
+</ul>
+<p>The lists are small files in your own folder, under <code>.executive-function-assist</code>, then <code>projects</code>. You can open and read them. They look like this:</p>
+<pre><code># Sort the photos
+
+Where we stopped: the 2023 folder is done, 2024 is open.
+
+1. Pick the best 50 photos of 2024
+2. Make an album for Grandma
+3. Order the prints
+
+## Done
+- 2026-01-10: Copied everything off the old phone</code></pre>
+<h2>Part 6. Turn it off and on</h2>
 <p>It is on in every new session. To turn it off for the session you are in, type this and send it:</p>
 <pre><code>stop executive function assist</code></pre>
 <p>To turn it back on in that session, type this and send it:</p>
 <pre><code>start executive function assist</code></pre>
 <ul>
-<li>Send the phrase as a message on its own. Upper or lower case does not matter.</li>
+<li>Send the phrase as a message on its own. Upper or lower case does not matter, and "turn executive function assist off" works too.</li>
 <li>Turning it off lasts only for that session. The next new session starts with it on again.</li>
+<li>While it is off, Claude also leaves your lists alone and starts no weekly tidy-up. One that is already running in the background finishes by itself.</li>
 </ul>
-<h2>Part 6. Check it any time</h2>
+<h2>Part 7. Change your answers</h2>
+<ol>
+<li>Double-click <strong>Executive Function Assist Setup for Claude</strong> again.</li>
+<li><strong>Go ahead?</strong> Press <strong>Enter</strong>.</li>
+<li>The window shows each answer you gave. Press <strong>Enter</strong> to keep it, or type a new one.</li>
+</ol>
+<p>To stop the weekly tidy-up, type <code>n</code> at <strong>Keep this on?</strong> and press <strong>Enter</strong>.</p>
+<h2>Part 8. Check it any time</h2>
 <p>Double-click <strong>Executive Function Assist Check for Claude</strong> in the folder. It changes nothing. It says <strong>Everything is in place</strong>, or it names what is missing and the one thing to do about it.</p>
+<h2>Get a newer version</h2>
+<ol>
+<li>Do Part 1 and Part 2 with the new zip file. Setup puts the new version in place of the old one.</li>
+<li>Press <strong>Enter</strong> at each question. Your answers and your lists stay.</li>
+<li>Close the Claude app fully and open it again (Part 4, step 1).</li>
+</ol>
 <h2>Remove it</h2>
 <ol>
 <li>Double-click <strong>Executive Function Assist Remove for Claude</strong> in the folder.</li>
@@ -111,7 +160,7 @@ pre{background:var(--code);border-radius:6px;padding:0.8em 1em;overflow-x:auto;f
 </li>
 <li>Open the Claude app again.</li>
 </ol>
-<p>Only the lines it added to Claude's settings file are taken out. A copy of that file is kept first. The program folder stays; the window tells you where it is, and you can delete it yourself.</p>
+<p>Only the lines it added to Claude's settings file are taken out. A copy of that file is kept first. Its folder stays, with your lists and your answers in it. The window tells you where it is, and you can delete it yourself.</p>
 <h2>If something does not work</h2>
 <ul>
 <li>The black window always ends with one plain sentence about what went wrong, and the name of a log file.</li>
