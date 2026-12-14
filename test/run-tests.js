@@ -7,7 +7,7 @@ const env = process.env;
 const H = require('../scripts/hook');
 const S = require('../scripts/setup');
 const { older } = require('../scripts/common');
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 
 const ourEntries = data => Object.entries(data.hooks || {}).flatMap(([e, gs]) => gs.flatMap(g => g.hooks.map(h => ({ e, m: g.matcher, h }))))
   .filter(x => Array.isArray(x.h.args) && /scripts\/hook\.js$/.test(x.h.args[0]));
@@ -21,9 +21,12 @@ const LINES = ['SessionStart session-start rules', 'SessionStart session-start l
   await step('the rules file holds exactly rules 1 to 9, in order, each with a bold title and numbered lines, then how the lists are kept', () => {
     const titles = [...rulesText.matchAll(/^\*\*(\d+)\. ([^*]+)\*\*$/gm)];
     assert.deepEqual(titles.map(m => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    assert.deepEqual(titles.map(m => m[2]), ['How I answer you', 'How we start anything, even a small draft', 'What I never do, even if you say yes', 'When I get something wrong',
+    assert.deepEqual(titles.map(m => m[2]), ['How I answer you', 'How we start', 'What I never do, even if you say yes', 'When I get something wrong',
       'What matters most, and when', 'I keep your place', 'I check before I say it', 'I run the work', 'Nothing gets lost']);
     assert(rulesText.includes('After each finished item you see how many things are left, like "2 things left to do", with the real number, and the list.')); assert(!/4 things left/.test(rulesText));
+    // 0.2.1: a small, clear ask is just done; telling is not asking; a question stands out. No line asks for a plan for everything again.
+    for (const kept of ['When you ask for something small and clear, I just do it: exactly what you asked, in your words, and nothing more. I look nothing up and add nothing that you did not ask for.', 'But when it can\'t be undone or could do harm, I always ask first.', 'From that alone I write no note and change nothing, and I don\'t bring up saving.', 'stands on its own line at the very end and starts with "Question:".']) assert(rulesText.includes(kept), kept);
+    assert(!/even a small draft|I name each part/.test(rulesText));
     const blocks = rulesText.split(/\n(?=\*\*\d+\. |## Where)/).slice(1);
     assert.equal(blocks.length, 10);
     for (const b of blocks.slice(0, 9)) assert.match(b, /\*\*\n1\. .+\n2\. .+/, b.slice(0, 40));
@@ -295,7 +298,7 @@ const LINES = ['SessionStart session-start rules', 'SessionStart session-start l
     write(path.join(prog, 'rules', 'RULES.md'), 'the old rules');
     const mark = write(path.join(efaHome, 'sessions', 'kept.off'), 'x'); const list = write(path.join(efaHome, 'projects', 'mine.md'), '# Mine\n\n1. One\n');
     const c = setup(['--check'], '').stdout;
-    assert.match(c, /- Version 0\.1\.0 is on this computer, which is not current\. This folder holds version 0\.2\.0\./); assert.equal(c.match(/^ {2}- /gm).length, 1, 'one thing to do, said once');
+    assert.match(c, /- Version 0\.1\.0 is on this computer, which is not current\. This folder holds version 0\.2\.1\./); assert.equal(c.match(/^ {2}- /gm).length, 1, 'one thing to do, said once');
     const r = setup([], ENTER);
     assert.equal(r.status, 0, r.stdout); assert.match(r.stdout, /Version 0\.1\.0 is on this computer now\. It is replaced; your own files stay\./);
     assert.deepEqual(ourEntries(read()).map(x => x.e + ' ' + x.h.args.slice(1).join(' ')), LINES);
@@ -384,7 +387,7 @@ const LINES = ['SessionStart session-start rules', 'SessionStart session-start l
     fs.writeFileSync(settings, JSON.stringify(foreign)); assert.equal(setup([], ENTER).status, 0);
     const set = version => fs.writeFileSync(manifest, JSON.stringify({ name: 'executive-function-assist', version }));
     set('0.3.0'); const text = fs.readFileSync(settings, 'utf8');
-    for (const a of ['\n', 'n\n']) { const r = setup([], a); assert.equal(r.status, 0); assert.match(r.stdout, /Version 0\.3\.0 is on this computer, which is newer than this one \(0\.2\.0\)\. Put the older one in its place\? \(y\/N\)/); assert.match(r.stdout, /Nothing was changed/); }
+    for (const a of ['\n', 'n\n']) { const r = setup([], a); assert.equal(r.status, 0); assert.match(r.stdout, /Version 0\.3\.0 is on this computer, which is newer than this one \(0\.2\.1\)\. Put the older one in its place\? \(y\/N\)/); assert.match(r.stdout, /Nothing was changed/); }
     assert.equal(JSON.parse(fs.readFileSync(manifest, 'utf8')).version, '0.3.0'); assert.equal(fs.readFileSync(settings, 'utf8'), text);
     const old = ['scripts/old-part.js', 'scripts/lib/deep.js', 'rules/OLD.md', 'Executive Function Assist Old Thing for Claude.cmd'].map(n => write(path.join(prog, n), 'x'));
     const mine = write(path.join(prog, 'my note.txt'), 'x');

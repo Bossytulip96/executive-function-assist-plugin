@@ -6,7 +6,8 @@ The steps in Part 4 must say what scripts/setup.js says in STEPS (the end screen
 
 Executive Function Assist is for people with ADHD and executive dysfunction. You hand Claude the things you
 do not want to do, or that are hard to start, and Claude works with you in a way you can read and follow:
-one line answers, one question at a time, one step at a time, and nothing starts before you agree to the plan.
+one line answers, one question at a time, one step at a time. Small, clear asks are just done, unless they
+cannot be undone, and anything bigger starts with a short plan that you agree to once.
 
 It does three things:
 
@@ -20,7 +21,8 @@ a few clicks in the Claude app.
 **You need:**
 
 - A Windows 11 computer.
-- The Claude desktop app, installed and signed in.
+- The Claude desktop app, installed and signed in. The rules were tested most with the
+  Claude model **Opus**. With **Sonnet** Claude more often did more than it was asked.
 - The Executive Function Assist zip file.
 - About 10 minutes.
 

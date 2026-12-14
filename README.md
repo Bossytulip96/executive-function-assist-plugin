@@ -1,13 +1,14 @@
 # Executive Function Assist
 
-Version 0.2.0. MIT license. A plugin for the Claude desktop app (its Code tab) on Windows 11,
+Version 0.2.1. MIT license. A plugin for the Claude desktop app (its Code tab) on Windows 11,
 **for ADHD and executive dysfunction**.
 
 ## What it is
 
 You hand Claude the things you do not want to do, would put off, or that push you into executive
 dysfunction. Claude then works with you in a way you can actually read and follow: one line answers,
-one question at a time, one step at a time, plain words, and nothing starts before you agree to the plan.
+one question at a time, one step at a time, plain words. Small, clear asks are just done, unless they
+cannot be undone. Anything bigger starts with a short plan that you agree to once.
 
 It has five parts. All of them are on from the moment it is set up, and you type nothing for them:
 
@@ -22,6 +23,14 @@ It has five parts. All of them are on from the moment it is set up, and you type
 
 - People with ADHD or executive dysfunction who use the Claude desktop app.
 - People trying AI for the first time: setup is one file to double-click, with no commands to type.
+
+## Which Claude model
+
+Use Opus. The nine rules were tested on 2026-12-13 in a small test with made-up tasks: 32 checks, graded by a Claude
+that did not see which model it was. Only the rules were handed over, not the whole plugin. Claude Opus 5.5 passed
+94 percent of the checks on medium effort and 100 percent on extra effort (two rounds each). Claude Sonnet 5.5 on high
+effort passed 78 percent (one round): it looked things up and added things nobody had asked for. Claude Fable 5.2 was
+checked only with nearly the same rules in another setup, not with this plugin. Claude Haiku was not tested.
 
 ## Turn it off and on
 
@@ -132,6 +141,12 @@ Everything is in `%USERPROFILE%\.executive-function-assist`, on your own compute
 - On a Windows 11 laptop, in the Claude desktop app (app mode Manual), with 0.2.0: setup with its questions, the
   update from 0.1.0, Check, Remove, the off and on phrases, Claude writing a project list without the app asking,
   "where were we", and a whole weekly memory update by a helper.
+- With 0.2.1: the nine rules alone, with made-up tasks, on Claude Opus 5.5 and Claude Sonnet 5.5 (see Which
+  Claude model).
+- On a Windows 11 laptop, in the Claude desktop app with Claude Opus 5.5 on extra effort, with 0.2.1 and Continuum on
+  the same laptop: the update from 0.2.0, Check, the nine rules in a new session, a small ask that was just done, and
+  something about the person that was talked about without writing a note. Remove, the off and on phrases and the weekly
+  memory update were not run again in the app; their program files are the same as in 0.2.0.
 
 ## What is not tested yet
 
